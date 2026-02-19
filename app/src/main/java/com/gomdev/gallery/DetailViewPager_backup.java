@@ -7,7 +7,6 @@ import android.graphics.Color;
 import android.opengl.GLES20;
 import android.os.Handler;
 import android.os.Message;
-import android.support.v4.view.MotionEventCompat;
 import android.util.Log;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
@@ -678,7 +677,7 @@ public class DetailViewPager_backup implements GridInfoChangeListener, ImageLoad
             return true;
         }
 
-        final int action = MotionEventCompat.getActionMasked(event);
+        final int action = event.getActionMasked();
 
         if (action == ACTION_DOWN) {
             if (mVelocityTracker == null) {
@@ -830,7 +829,7 @@ public class DetailViewPager_backup implements GridInfoChangeListener, ImageLoad
         float translateX = 0f;
         float translateY = 0f;
 
-        int action = MotionEventCompat.getActionMasked(event);
+        int action = event.getActionMasked();
         switch (action) {
             case ACTION_DOWN:
                 mPrevX = event.getX();

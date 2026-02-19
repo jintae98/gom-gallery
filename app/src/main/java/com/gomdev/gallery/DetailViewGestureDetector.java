@@ -2,8 +2,7 @@ package com.gomdev.gallery;
 
 import android.content.Context;
 import android.graphics.RectF;
-import android.support.v4.view.GestureDetectorCompat;
-import android.support.v4.view.MotionEventCompat;
+import androidx.core.view.GestureDetectorCompat;
 import android.util.Log;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
@@ -105,7 +104,7 @@ public class DetailViewGestureDetector {
 
         mSurfaceView.requestRender();
 
-        final int action = MotionEventCompat.getActionMasked(event);
+        final int action = event.getActionMasked();
         switch (action) {
             case MotionEvent.ACTION_DOWN:
                 mIsDown = true;

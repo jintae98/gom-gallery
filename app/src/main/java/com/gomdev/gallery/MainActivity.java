@@ -1,10 +1,13 @@
 package com.gomdev.gallery;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.PixelFormat;
 import android.opengl.GLSurfaceView;
 import android.os.AsyncTask;
+import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.ViewGroup;
@@ -15,7 +18,10 @@ public class MainActivity extends Activity {
     private static final String TAG = GalleryConfig.TAG + "_" + CLASS;
     private static final boolean DEBUG = GalleryConfig.DEBUG;
 
+    private static final int REQUEST_PERMISSION = 1;
+
     private GLSurfaceView mSurfaceView = null;
+    private boolean mPermissionGranted = false;
 
     public MainActivity() {
         if (DEBUG) {
@@ -36,8 +42,6 @@ public class MainActivity extends Activity {
 
         GalleryContext.newInstance(this);
 
-        mDBSyncTask.execute();
-
         FrameLayout layout = (FrameLayout) findViewById(R.id.container);
         mSurfaceView = new GLSurfaceView(this);
         layout.addView(mSurfaceView, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -52,6 +56,48 @@ public class MainActivity extends Activity {
         mSurfaceView.setPreserveEGLContextOnPause(true);
 
         renderer.setSurfaceView(mSurfaceView);
+
+        if (checkStoragePermission()) {
+            mPermissionGranted = true;
+            mDBSyncTask.execute();
+        } else {
+            requestStoragePermission();
+        }
+    }
+
+    private boolean checkStoragePermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            return checkSelfPermission(Manifest.permission.READ_MEDIA_IMAGES)
+                    == PackageManager.PERMISSION_GRANTED;
+        } else {
+            return checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE)
+                    == PackageManager.PERMISSION_GRANTED;
+        }
+    }
+
+    private void requestStoragePermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            requestPermissions(
+                    new String[]{Manifest.permission.READ_MEDIA_IMAGES},
+                    REQUEST_PERMISSION);
+        } else {
+            requestPermissions(
+                    new String[]{Manifest.permission.READ_EXTERNAL_STORAGE},
+                    REQUEST_PERMISSION);
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQUEST_PERMISSION) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                mPermissionGranted = true;
+                mDBSyncTask.execute();
+            } else {
+                finish();
+            }
+        }
     }
 
     @Override

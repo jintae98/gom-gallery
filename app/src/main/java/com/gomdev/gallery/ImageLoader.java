@@ -26,8 +26,6 @@ public class ImageLoader {
     private static final String DISK_CACHE_SUBDIR = "thumbnails";
     private static final long MS_TO_DAY_CONVERT_UNIT = 86400000l; // 24 * 60 * 60 * 1000;
 
-    private static final String BUCKET_GROUP_BY = "1) GROUP BY (1";
-
     private static final String[] PROJECTION_BUCKET = {
             MediaStore.Images.Media.BUCKET_ID,
             MediaStore.Images.Media.BUCKET_DISPLAY_NAME};
@@ -113,7 +111,7 @@ public class ImageLoader {
 
         Cursor cursor = mContext.getContentResolver().query(
                 MediaStore.Images.Media.EXTERNAL_CONTENT_URI, PROJECTION_BUCKET,
-                BUCKET_GROUP_BY, null, mOrderClause);
+                null, null, mOrderClause);
 
         int numOfImages = cursor.getCount();
         mImageManager.setNumOfImages(numOfImages);
@@ -168,7 +166,7 @@ public class ImageLoader {
                 },
                 mOrderClause);
 
-        long prevDateTaken = 0l;
+        long prevDateTaken = -1L;
         DateLabelInfo dateLabelInfo = null;
         if (cursor.moveToFirst() == true) {
             do {
