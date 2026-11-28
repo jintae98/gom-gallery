@@ -10,14 +10,6 @@ android {
         targetSdk 34
         versionCode 106
         versionName "1.06"
-
-        ndk {
-            abiFilters 'armeabi-v7a', 'x86'
-        }
-    }
-
-    sourceSets.main {
-        jniLibs.srcDir 'src/main/libs'
     }
 
     buildTypes {

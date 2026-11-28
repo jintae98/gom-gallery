@@ -44,10 +44,6 @@ public class IntroRenderer implements GLSurfaceView.Renderer {
     private static final int NUM_ELEMENT_OF_POSITION = 3;
     private static final int NUM_ELEMENT_OF_TEXCOORD = 2;
 
-    static {
-        System.loadLibrary("gomdev");
-    }
-
     private class Particle {
         float mX = 0f;
         float mY = 0f;
