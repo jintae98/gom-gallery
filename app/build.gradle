@@ -26,6 +26,8 @@ android {
 }
 
 dependencies {
+    // gles 라이브러리와 네이티브 라이브러리(libgomdev.so)
+    implementation 'com.gomdev:gles:1.02'
     implementation 'androidx.core:core:1.12.0'
     implementation 'androidx.viewpager:viewpager:1.0.0'
 }

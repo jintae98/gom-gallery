@@ -11,6 +11,7 @@ buildscript {
 
 allprojects {
     repositories {
+        mavenLocal()    // com.gomdev:gles — gles-simple-library 에서 ./gradlew build 로 배포
         google()
         mavenCentral()
     }
